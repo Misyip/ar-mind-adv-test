@@ -29,7 +29,7 @@ fetch('./postcards.json')
     sceneEl.setAttribute('vr-mode-ui', 'enabled: false');
     sceneEl.setAttribute('device-orientation-permission-ui', 'enabled: false');
 
-    // Camera functionality
+    // 3. Camera functionality
     const cameraEl = document.createElement('a-camera');
     cameraEl.setAttribute('position', '0 0 0');
     cameraEl.setAttribute('look-controls', 'enabled: false');
@@ -37,7 +37,7 @@ fetch('./postcards.json')
 
     let activeTargetsCount = 0;
 
-    // 3. Target loop and build
+    // 4. Target loop and build
     config.targets.forEach(targetConfig => {
       const targetEl = document.createElement('a-entity');
       targetEl.setAttribute('mindar-image-target', `targetIndex: ${targetConfig.targetIndex}`);
@@ -47,7 +47,7 @@ fetch('./postcards.json')
       imageEl.setAttribute('position', '0 0 0.01');
       imageEl.setAttribute('rotation', '0 0 0');
 
-      // Calculate target aspect ratio based on output image
+      // 5. Calculate target aspect ratio based on output image
       const tempImg = new Image();
       tempImg.crossOrigin = "anonymous";
       tempImg.src = targetConfig.imageSrc;
@@ -64,7 +64,7 @@ fetch('./postcards.json')
       targetEl.appendChild(imageEl);
       sceneEl.appendChild(targetEl);
 
-      // Event listeners
+      // 6. Event listeners
       targetEl.addEventListener('targetFound', () => {
         activeTargetsCount++;
         statusText.innerText = "Photo recognised!";
@@ -80,7 +80,7 @@ fetch('./postcards.json')
       });
     });
 
-    // Lifecycle listeners
+    // 7. Lifecycle listeners
     sceneEl.addEventListener('arReady', () => {
       statusText.innerText = "Camera ready. Point it at a historic photo.";
       if (!instructionsDismissed) {
@@ -94,7 +94,7 @@ fetch('./postcards.json')
       statusText.style.background = "rgba(220, 20, 20, 0.9)";
     });
 
-    // A-scene mount
+    // 8. A-scene mount
     document.body.appendChild(sceneEl);
   })
   .catch(error => {
