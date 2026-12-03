@@ -94,7 +94,7 @@ fetch('./postcards.json')
       statusText.style.background = "rgba(220, 20, 20, 0.9)";
     });
 
-    // 8. A-scene mount
+    // 8. A-scene mounting
     document.body.appendChild(sceneEl);
   })
   .catch(error => {
